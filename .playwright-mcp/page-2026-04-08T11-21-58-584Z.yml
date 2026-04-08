@@ -1,0 +1,245 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link "Farihan." [ref=e3] [cursor=pointer]:
+      - /url: "#"
+    - generic [ref=e4]:
+      - list [ref=e5]:
+        - listitem [ref=e6]:
+          - link "Projects" [ref=e7] [cursor=pointer]:
+            - /url: "#projects"
+        - listitem [ref=e8]:
+          - link "Skills" [ref=e9] [cursor=pointer]:
+            - /url: "#skills"
+        - listitem [ref=e10]:
+          - link "About" [ref=e11] [cursor=pointer]:
+            - /url: "#about"
+        - listitem [ref=e12]:
+          - link "Let's Talk" [ref=e13] [cursor=pointer]:
+            - /url: "#contact"
+      - button "Switch to light mode" [ref=e14] [cursor=pointer]:
+        - img
+  - generic [ref=e16]:
+    - heading "I build systems that do the boring work so your team doesn't." [level=1] [ref=e17]:
+      - text: I build systems that do
+      - text: the boring work
+      - text: so your team doesn't.
+    - paragraph [ref=e18]: Backend engineer and AI automation specialist. I build scalable APIs and ship workflow systems that cut out the manual work slowing your team down.
+    - generic [ref=e19]:
+      - link "Connect on LinkedIn" [ref=e20] [cursor=pointer]:
+        - /url: https://linkedin.com/in/sodiqfarhan
+        - img [ref=e21]
+        - text: Connect on LinkedIn
+      - link "See My GitHub" [ref=e23] [cursor=pointer]:
+        - /url: https://github.com/codehokage1
+        - img [ref=e24]
+        - text: See My GitHub
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: "0"
+        - generic [ref=e29]: Building systems
+      - generic [ref=e30]:
+        - generic [ref=e31]: "0"
+        - generic [ref=e32]: Automation projects
+      - generic [ref=e33]:
+        - generic [ref=e34]: "0"
+        - generic [ref=e35]: Saved monthly, one client
+  - generic [ref=e37]:
+    - generic [ref=e38]: What I Work With
+    - heading "Skills and Tools" [level=2] [ref=e39]
+    - paragraph [ref=e40]: Two sides of the same coin. I build the backend and automate the workflow.
+    - tablist [ref=e41]:
+      - tab "Automation" [selected] [ref=e42] [cursor=pointer]
+      - tab "Engineering" [ref=e43] [cursor=pointer]
+    - tabpanel [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e49]: n8n
+          - generic [ref=e50]: Multi-step workflow automation with full code flexibility
+          - generic [ref=e51]: Advanced
+        - generic [ref=e52]:
+          - generic [ref=e55]: Make.com
+          - generic [ref=e56]: Visual scenario builder for connecting apps and APIs
+          - generic [ref=e57]: Advanced
+        - generic [ref=e58]:
+          - generic [ref=e61]: Airtable
+          - generic [ref=e62]: Data layer, dashboards, and approval workflows
+          - generic [ref=e63]: Advanced
+        - generic [ref=e64]:
+          - generic [ref=e67]: OpenAI / LLMs
+          - generic [ref=e68]: AI-powered processing, extraction, and generation
+          - generic [ref=e69]: Advanced
+        - generic [ref=e70]:
+          - generic [ref=e73]: Apify
+          - generic [ref=e74]: Web scraping and structured lead extraction at scale
+          - generic [ref=e75]: Advanced
+        - generic [ref=e76]:
+          - generic [ref=e79]: Puppeteer
+          - generic [ref=e80]: Browser automation, scraping, and end-to-end testing
+          - generic [ref=e81]: Advanced
+        - generic [ref=e82]:
+          - generic [ref=e85]: Anthropic / Claude
+          - generic [ref=e86]: Advanced reasoning and AI agent development
+          - generic [ref=e87]: Proficient
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - img [ref=e91]
+            - generic [ref=e94]: Vapi
+          - generic [ref=e95]: AI voice automation and conversational agents
+          - generic [ref=e96]: Proficient
+        - generic [ref=e97]:
+          - generic [ref=e100]: Zapier
+          - generic [ref=e101]: App integration and trigger-based automation
+          - generic [ref=e102]: Proficient
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - img [ref=e106]
+            - generic [ref=e110]: Claude Code
+          - generic [ref=e111]: AI-assisted development and agentic workflows
+          - generic [ref=e112]: Proficient
+        - generic [ref=e113]:
+          - generic [ref=e116]: Slack
+          - generic [ref=e117]: Team automation, bot integrations, and alerts
+          - generic [ref=e118]: Proficient
+        - generic [ref=e119]:
+          - generic [ref=e122]: Microsoft Apps
+          - generic [ref=e123]: Power Automate, Office 365, and Teams integrations
+          - generic [ref=e124]: Proficient
+        - generic [ref=e125]:
+          - generic [ref=e128]: Google Apps
+          - generic [ref=e129]: Gmail, Sheets, Docs, Drive, and Calendar integrations
+          - generic [ref=e130]: Proficient
+        - generic [ref=e131]:
+          - generic [ref=e132]:
+            - img [ref=e134]
+            - generic [ref=e138]: Google App Scripts
+          - generic [ref=e139]: Lightweight automation across Google Workspace
+          - generic [ref=e140]: Proficient
+        - generic [ref=e141]:
+          - generic [ref=e142]:
+            - img [ref=e144]
+            - generic [ref=e146]: Firecrawl
+          - generic [ref=e147]: AI-ready web scraping and content crawling
+          - generic [ref=e148]: Proficient
+  - generic [ref=e150]:
+    - generic [ref=e151]: What I've Built
+    - heading "Featured Projects" [level=2] [ref=e152]
+    - paragraph [ref=e153]: Real problems, real systems. Each of these replaced a manual process that was wasting someone's time. Click any card to see the full case study.
+    - generic [ref=e154]:
+      - button "View Invoice Inbox Automation case study" [ref=e155] [cursor=pointer]:
+        - generic: "01"
+        - heading "Invoice Inbox Automation" [level=3] [ref=e156]
+        - paragraph [ref=e157]: A real estate agency was drowning in vendor invoices every week. Built an automation that monitors Gmail, extracts data from PDFs using AI, and logs everything into Google Sheets automatically.
+        - generic [ref=e158]:
+          - generic [ref=e159]: Make.com
+          - generic [ref=e160]: Gmail
+          - generic [ref=e161]: PDF.co
+          - generic [ref=e162]: OpenAI
+          - generic [ref=e163]: Google Sheets
+        - generic [ref=e165]:
+          - text: View case study
+          - img [ref=e166]
+      - button "View Reporting and Dashboard Automation case study" [ref=e168] [cursor=pointer]:
+        - generic: "02"
+        - heading "Reporting and Dashboard Automation" [level=3] [ref=e169]
+        - paragraph [ref=e170]: An ops team was manually pulling data from three systems and calculating KPIs by hand at year-end. Built a one-click Make.com workflow that does it all and populates a live Airtable dashboard.
+        - generic [ref=e171]:
+          - generic [ref=e172]: Make.com
+          - generic [ref=e173]: Airtable
+          - generic [ref=e174]: Google Sheets
+        - generic [ref=e176]:
+          - text: View case study
+          - img [ref=e177]
+      - button "View Proposal Generation case study" [ref=e179] [cursor=pointer]:
+        - generic: "03"
+        - heading "Proposal Generation and Delivery Automation" [level=3] [ref=e180]
+        - paragraph [ref=e181]: Sales teams were copy-pasting old proposals after every discovery call. Built an n8n workflow that takes form inputs, generates a polished proposal with AI, routes it through approval, and sends it to the client.
+        - generic [ref=e182]:
+          - generic [ref=e183]: n8n
+          - generic [ref=e184]: Airtable
+          - generic [ref=e185]: OpenAI
+          - generic [ref=e186]: Google Docs
+          - generic [ref=e187]: Google Forms
+        - generic [ref=e189]:
+          - text: View case study
+          - img [ref=e190]
+      - button "View Content Generation case study" [ref=e192] [cursor=pointer]:
+        - generic: "04"
+        - heading "Content Generation and Publishing Automation" [level=3] [ref=e193]
+        - paragraph [ref=e194]: A marketing agency was manually writing and adapting content across LinkedIn, X, and email. Built an n8n pipeline with a custom frontend where a manager picks a draft and the system handles formatting and publishing.
+        - generic [ref=e195]:
+          - generic [ref=e196]: n8n
+          - generic [ref=e197]: OpenAI
+          - generic [ref=e198]: LinkedIn
+          - generic [ref=e199]: X (Twitter)
+          - generic [ref=e200]: Email
+        - generic [ref=e202]:
+          - text: View case study
+          - img [ref=e203]
+      - button "View Lead Generation case study" [ref=e205] [cursor=pointer]:
+        - generic: "05"
+        - heading "Lead Generation and Outreach Automation" [level=3] [ref=e206]
+        - paragraph [ref=e207]: "Outbound for an AI agency was fully manual: find leads, research companies, validate emails, write cold messages one by one. Built an n8n system that handles all of it and delivers personalised, ready-to-send outreach sequences directly into Airtable."
+        - generic [ref=e208]:
+          - generic [ref=e209]: n8n
+          - generic [ref=e210]: Airtable
+          - generic [ref=e211]: Apify
+          - generic [ref=e212]: Bouncer
+          - generic [ref=e213]: OpenAI
+        - generic [ref=e215]:
+          - text: View case study
+          - img [ref=e216]
+  - generic [ref=e219]:
+    - generic [ref=e220]: Background
+    - heading "About Me" [level=2] [ref=e221]
+    - paragraph [ref=e222]: A bit of context on who I am and how I think about this work.
+    - generic [ref=e223]:
+      - generic [ref=e224]:
+        - paragraph [ref=e225]: I'm Farihan, a backend engineer and AI automation specialist based in Lagos. I hold a First Class degree in Computer Engineering from the University of Ilorin, graduating as one of the top two in my class. Over the past 3 years I've built APIs and backend systems for fintech and enterprise clients, including PwC Nigeria and US-based startups Bundul and Vzy.
+        - paragraph [ref=e226]: Alongside that, I design and build automation systems. Not because I switched tracks, but because I found the most impactful thing a technical person can do for a business is look at what's running on human hours and make it run on logic instead. I'm equally at home writing a NestJS microservice as I am wiring together an n8n workflow.
+        - paragraph [ref=e227]: I approach every project the same way. Understand the process first, then design the system. I care about the output being reliable, not just clever. If it breaks at 3am or produces wrong data, it doesn't count.
+      - generic [ref=e228]:
+        - img "Farihan Sodiq" [ref=e229]
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - generic [ref=e232]: Currently at
+            - generic [ref=e233]: PwC Nigeria
+          - generic [ref=e234]:
+            - generic [ref=e235]: Location
+            - generic [ref=e236]: Lagos, Nigeria
+          - generic [ref=e237]:
+            - generic [ref=e238]: Education
+            - generic [ref=e239]: B.Eng. Computer Engineering, First Class
+          - generic [ref=e240]:
+            - generic [ref=e241]: Experience
+            - generic [ref=e242]: 3+ years
+          - generic [ref=e243]:
+            - generic [ref=e244]: Recognition
+            - generic [ref=e245]: Best Speaker in Africa, PAUDC 2021
+  - generic [ref=e247]:
+    - generic [ref=e248]: Get in Touch
+    - heading "Got a workflow that's wasting your team's time?" [level=2] [ref=e249]:
+      - text: Got a workflow that's
+      - text: wasting your team's time?
+    - paragraph [ref=e250]: Let's talk about what it would take to automate it.
+    - generic [ref=e251]:
+      - link "Send me an email" [ref=e252] [cursor=pointer]:
+        - /url: mailto:farhansodiq360@gmail.com
+        - img [ref=e253]
+        - text: Send me an email
+      - link "Connect on LinkedIn" [ref=e256] [cursor=pointer]:
+        - /url: https://linkedin.com/in/sodiqfarhan
+        - img [ref=e257]
+        - text: Connect on LinkedIn
+  - contentinfo [ref=e259]:
+    - generic [ref=e260]: Built by Farihan Sodiq © 2025
+    - generic [ref=e261]:
+      - link "GitHub" [ref=e262] [cursor=pointer]:
+        - /url: https://github.com/codehokage1
+      - link "LinkedIn" [ref=e263] [cursor=pointer]:
+        - /url: https://linkedin.com/in/sodiqfarhan
+      - link "Email" [ref=e264] [cursor=pointer]:
+        - /url: mailto:farhansodiq360@gmail.com
+  - dialog "Invoice Inbox Automation":
+    - generic:
+      - button "Close dialog":
+        - img
