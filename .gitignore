@@ -1,0 +1,9 @@
+# Dev / test artifacts
+_dev/
+node_modules/
+package.json
+package-lock.json
+
+# Internal notes
+CLAUDE.md
+projects.md

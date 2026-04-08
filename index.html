@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farihan Sodiq — Backend Engineer and AI Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#07070f;--surface:#0c0c1a;--card:#0f0f1e;--card-hover:#131328;
+  --accent:#6366f1;--accent-light:#818cf8;--accent-dim:rgba(99,102,241,0.09);
+  --accent-glow:rgba(99,102,241,0.3);--text:#eeeeff;--text-sec:#7272a0;
+  --border:rgba(99,102,241,0.22);--border-subtle:rgba(255,255,255,0.06);
+  --modal-bg:#0e0e1d;--modal-border:rgba(255,255,255,0.08);
+  --pill-adv-bg:rgba(74,222,128,0.12);--pill-adv-text:#4ade80;
+  --pill-pro-bg:rgba(129,140,248,0.12);--pill-pro-text:#818cf8;
+  --tab-bg:rgba(255,255,255,0.04);--shadow:0 24px 64px rgba(0,0,0,0.55);
+  --progress:#6366f1;
+}
+[data-theme="light"]{
+  --bg:#f4f4fa;--surface:#ecedf6;--card:#fff;--card-hover:#f0f0fc;
+  --accent:#5254cc;--accent-light:#6366f1;--accent-dim:rgba(99,102,241,0.08);
+  --accent-glow:rgba(99,102,241,0.18);--text:#0d0d20;--text-sec:#5c5c80;
+  --border:rgba(99,102,241,0.25);--border-subtle:rgba(0,0,0,0.07);
+  --modal-bg:#fff;--modal-border:rgba(0,0,0,0.08);
+  --pill-adv-bg:rgba(22,163,74,0.1);--pill-adv-text:#15803d;
+  --pill-pro-bg:rgba(99,102,241,0.1);--pill-pro-text:#5254cc;
+  --tab-bg:rgba(0,0,0,0.05);--shadow:0 24px 64px rgba(0,0,0,0.1);
+  --progress:#5254cc;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;transition:background .35s,color .35s;animation:pageFade .5s ease both}
+
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--progress);z-index:999;transition:width .1s linear;box-shadow:0 0 8px var(--accent-glow)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:68px;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(7,7,15,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle)}
+[data-theme="light"] nav.scrolled{background:rgba(244,244,250,.92)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--accent-light);text-decoration:none;letter-spacing:-.02em}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:var(--text-sec);text-decoration:none;font-family:'Syne',sans-serif;font-size:.875rem;font-weight:500;letter-spacing:.03em;transition:color .2s;padding:.25rem 0}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:.48rem 1.1rem!important;border-radius:7px!important;transition:background .2s,transform .2s!important}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--accent-light)!important;transform:translateY(-1px)}
+
+/* THEME TOGGLE */
+.theme-btn{background:var(--tab-bg);border:1px solid var(--border-subtle);border-radius:9px;width:40px;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-sec);transition:all .2s;flex-shrink:0}
+.theme-btn:hover{color:var(--text);border-color:var(--border);background:var(--accent-dim)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;color:var(--text)}
+.theme-btn svg{width:17px;height:17px;pointer-events:none}
+.icon-sun{display:none}.icon-moon{display:block}
+[data-theme="light"] .icon-sun{display:block}[data-theme="light"] .icon-moon{display:none}
+
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;border-radius:6px}
+.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-toggle span{width:22px;height:2px;background:var(--text);border-radius:2px;display:block;transition:.3s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-start;padding:0 2.5rem 3rem;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 72% 50%,rgba(99,102,241,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 8% 80%,rgba(129,140,248,.04) 0%,transparent 60%);pointer-events:none}
+#hero-canvas{position:absolute;inset:0;pointer-events:none;opacity:.7}
+.hero-content{position:relative;z-index:2;max-width:1140px;margin:0 auto;width:100%;padding-top:144px}
+
+.hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7.2vw,7.2rem);line-height:.95;letter-spacing:.005em;color:var(--text);margin-bottom:1.1rem;opacity:0;transform:translateY(30px);animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .1s forwards;max-width:900px}
+.hero-headline .hi{color:var(--accent-light)}
+.hero-sub{font-size:1.1rem;color:var(--text-sec);max-width:490px;line-height:1.72;margin-bottom:2.4rem;opacity:0;transform:translateY(30px);animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .25s forwards;font-weight:300}
+.hero-ctas{display:flex;gap:.85rem;flex-wrap:wrap;opacity:0;transform:translateY(30px);animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .4s forwards}
+
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;padding:.85rem 1.65rem;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.01em;transition:all .25s;box-shadow:0 0 28px var(--accent-glow);white-space:nowrap}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 0 42px var(--accent-glow);outline:none}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--text);text-decoration:none;padding:.85rem 1.65rem;border-radius:9px;border:1px solid var(--border-subtle);font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.01em;transition:all .25s;white-space:nowrap}
+.btn-secondary:hover,.btn-secondary:focus-visible{border-color:var(--border);background:var(--accent-dim);transform:translateY(-2px);outline:none}
+
+.hero-stats{display:flex;gap:3rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border-subtle);opacity:0;transform:translateY(30px);animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .55s forwards;flex-wrap:wrap}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;color:var(--text);line-height:1;margin-bottom:.3rem}
+.stat-num em{color:var(--accent-light);font-style:normal;font-size:1.3rem}
+.stat-label{font-size:.76rem;color:var(--text-sec);letter-spacing:.07em;text-transform:uppercase;font-family:'Syne',sans-serif}
+
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* SHARED */
+section{padding:6.5rem 2.5rem;scroll-margin-top:68px}
+.inner{max-width:1140px;margin:0 auto}
+.section-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;display:block}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:.75rem}
+.section-desc{color:var(--text-sec);font-size:1.02rem;max-width:490px;line-height:1.72;margin-bottom:3rem;font-weight:300}
+
+/* SKILLS */
+#skills{background:var(--surface)}
+.skills-tabs{display:flex;gap:.35rem;margin-bottom:2.5rem;background:var(--tab-bg);border:1px solid var(--border-subtle);border-radius:10px;padding:4px;width:fit-content}
+.tab-btn{font-family:'Syne',sans-serif;font-size:.84rem;font-weight:700;padding:.52rem 1.35rem;border-radius:7px;border:none;cursor:pointer;color:var(--text-sec);background:transparent;transition:all .22s;letter-spacing:.02em}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-btn:not(.active):hover{color:var(--text);background:var(--accent-dim)}
+.tab-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.8rem}
+.skill-card{background:var(--card);border:1px solid var(--border-subtle);border-radius:12px;padding:1rem 1rem .95rem;display:flex;flex-direction:column;gap:.7rem;transition:all .28s cubic-bezier(.22,1,.36,1)}
+.skill-card:hover{border-color:var(--border);background:var(--card-hover);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.skill-card-top{display:flex;align-items:center;gap:.7rem}
+.skill-icon-wrap{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.skill-icon-wrap img{width:22px;height:22px;object-fit:contain;display:block}
+.skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.86rem;line-height:1.2;color:var(--text)}
+.skill-desc{font-size:.75rem;color:var(--text-sec);line-height:1.48;flex:1}
+.skill-pill{font-family:'Syne',sans-serif;font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.2rem .55rem;border-radius:100px;width:fit-content;margin-top:auto}
+.pill-adv{background:var(--pill-adv-bg);color:var(--pill-adv-text)}
+.pill-pro{background:var(--pill-pro-bg);color:var(--pill-pro-text)}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.project-card{background:var(--card);border:1px solid var(--border-subtle);border-radius:18px;padding:1.85rem 1.85rem 1.65rem;position:relative;overflow:hidden;transition:all .32s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.project-card:hover{border-color:var(--border);background:var(--card-hover);transform:translateY(-5px);box-shadow:0 22px 55px rgba(0,0,0,.38),0 0 0 1px var(--border)}
+.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.project-card.span-2{grid-column:1/-1}
+.proj-num{position:absolute;top:-1rem;right:1.35rem;font-family:'Bebas Neue',sans-serif;font-size:7rem;color:rgba(99,102,241,.04);line-height:1;pointer-events:none;user-select:none;transition:color .3s}
+[data-theme="light"] .proj-num{color:rgba(99,102,241,.055)}
+.project-card:hover .proj-num{color:rgba(99,102,241,.08)}
+.proj-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.75rem;line-height:1.3}
+.proj-desc{font-size:.865rem;color:var(--text-sec);line-height:1.72;margin-bottom:1.25rem;font-weight:300}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1.25rem}
+.tag{background:var(--accent-dim);border:1px solid var(--border);color:var(--accent-light);font-size:.68rem;font-family:'Syne',sans-serif;font-weight:700;padding:.2rem .6rem;border-radius:100px;letter-spacing:.03em}
+.proj-footer{border-top:1px solid var(--border-subtle);padding-top:1rem}
+.proj-view-btn{display:inline-flex;align-items:center;gap:.4rem;font-family:'Syne',sans-serif;font-size:.77rem;font-weight:700;color:var(--accent-light);letter-spacing:.02em;transition:gap .22s}
+.project-card:hover .proj-view-btn{gap:.65rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--modal-bg);border:1px solid var(--modal-border);border-radius:20px;width:100%;max-width:920px;max-height:92vh;overflow-y:auto;position:relative;transform:translateY(28px) scale(.97);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow)}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:.9rem;right:.9rem;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s;z-index:10}
+.modal-close:hover{background:rgba(0,0,0,.8);transform:scale(1.08)}
+.modal-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal-close svg{width:13px;height:13px}
+.modal-img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;display:block}
+.modal-placeholder{width:100%;aspect-ratio:16/7;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:rgba(255,255,255,.12);letter-spacing:.12em}
+.modal-body{padding:1.85rem 2.1rem 2.1rem;display:grid;grid-template-columns:1fr 250px;gap:2.25rem}
+.modal-num{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:1.4rem}
+.modal-section-label{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-sec);margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem}
+.modal-section-label::before{content:'';display:block;width:12px;height:2px;background:var(--accent);border-radius:2px;flex-shrink:0}
+.modal-text{font-size:.88rem;color:var(--text-sec);line-height:1.78;margin-bottom:1.4rem;font-weight:300}
+.modal-tools-label{font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-sec);margin-bottom:.6rem}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1.65rem}
+.modal-links{display:flex;flex-direction:column;gap:.45rem}
+.modal-link{display:flex;align-items:center;gap:.5rem;color:var(--text);font-size:.82rem;font-family:'Syne',sans-serif;font-weight:600;text-decoration:none;padding:.58rem .8rem;border-radius:8px;border:1px solid var(--border-subtle);transition:all .22s;background:var(--tab-bg)}
+.modal-link:hover,.modal-link:focus-visible{color:var(--accent-light);border-color:var(--border);background:var(--accent-dim);outline:none}
+.modal-link svg{width:13px;height:13px;flex-shrink:0;color:var(--accent-light)}
+
+/* ABOUT */
+#about{background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1fr 290px;gap:4.5rem;align-items:start}
+.about-text p{color:var(--text-sec);font-size:1.02rem;line-height:1.82;margin-bottom:1.5rem;font-weight:300}
+.about-text p:first-child{color:var(--text);font-weight:400;font-size:1.07rem}
+.about-text p:last-child{margin-bottom:0}
+.about-right{}
+.about-photo{width:100%;border-radius:14px 14px 0 0;object-fit:cover;object-position:center top;display:block;aspect-ratio:4/5}
+.sidebar-card{background:var(--card);border:1px solid var(--border-subtle);border-radius:0 0 14px 14px;overflow:hidden}
+.about-photo+.sidebar-card{border-top:none}
+.sidebar-row{padding:1rem 1.4rem;border-bottom:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:.2rem}
+.sidebar-row:last-child{border-bottom:none}
+.sidebar-label{font-size:.68rem;color:var(--text-sec);letter-spacing:.1em;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:600}
+.sidebar-value{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--text);line-height:1.35}
+
+/* CONTACT */
+#contact{background:var(--bg);text-align:center;position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;width:750px;height:750px;background:radial-gradient(circle,rgba(99,102,241,.09) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+#contact .inner{position:relative}
+.contact-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,5.8vw,5.2rem);line-height:.96;margin-bottom:1.2rem;letter-spacing:.01em}
+.contact-sub{color:var(--text-sec);font-size:1.07rem;margin-bottom:2.6rem;max-width:400px;margin-left:auto;margin-right:auto;font-weight:300;line-height:1.68}
+.contact-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:1.65rem 2.5rem;border-top:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem}
+.footer-copy{font-family:'Syne',sans-serif;font-size:.8rem;color:var(--text-sec)}
+.footer-links{display:flex;gap:1.65rem}
+.footer-links a{color:var(--text-sec);text-decoration:none;font-size:.8rem;font-family:'Syne',sans-serif;font-weight:500;transition:color .2s}
+.footer-links a:hover,.footer-links a:focus-visible{color:var(--accent-light);outline:none}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .skills-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-photo{aspect-ratio:16/9;border-radius:14px 14px 0 0;max-height:320px}
+  .about-right{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .about-photo{grid-column:1;border-radius:14px 0 0 14px}
+  .sidebar-card{border-radius:0 14px 14px 0;border-top:1px solid var(--border-subtle);border-left:none}
+  .about-photo+.sidebar-card{border-top:1px solid var(--border-subtle)}
+  .modal-body{grid-template-columns:1fr;gap:1.5rem}
+  .modal-sidebar{order:-1}
+}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;top:68px;left:0;right:0;background:rgba(7,7,15,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;padding:1.5rem 1.5rem 2rem;gap:1.4rem;border-bottom:1px solid var(--border-subtle);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .32s ease;z-index:290}
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all}
+  [data-theme="light"] .nav-links{background:rgba(244,244,250,.97)}
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.span-2{grid-column:auto}
+  section{padding:4rem 1.25rem}
+  nav{padding:0 1.25rem}
+  .hero{padding:0 1.25rem 2.5rem}
+  .hero-content{padding-top:110px}
+  .hero-stats{gap:1.5rem;margin-top:2rem;padding-top:1.75rem}
+  .hero-ctas{gap:.65rem}
+  .skills-grid{grid-template-columns:repeat(2,1fr);gap:.65rem}
+  .section-desc{margin-bottom:2rem}
+  footer{padding:1.4rem 1.25rem;flex-direction:column;align-items:flex-start;gap:.8rem}
+  .modal-body{padding:1.35rem 1.35rem 1.65rem;gap:1.25rem}
+  .modal-img,.modal-placeholder{aspect-ratio:16/9}
+  .modal-title{font-size:1.2rem}
+  .about-right{display:flex;flex-direction:column}
+  .about-photo{aspect-ratio:4/5;max-height:340px;border-radius:14px 14px 0 0}
+  .sidebar-card{border-radius:0 0 14px 14px;border-top:none;border-left:1px solid var(--border-subtle)}
+  .about-photo+.sidebar-card{border-top:none}
+}
+@media(max-width:500px){
+  .skills-grid{grid-template-columns:1fr}
+  .hero-headline{font-size:clamp(2.6rem,11vw,4rem)}
+  .hero-stats{flex-wrap:wrap;gap:1.2rem}
+  .tab-btn{padding:.48rem 1rem;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar" role="progressbar" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Farihan.</a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <button class="theme-btn" id="themeToggle" aria-label="Switch to light mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <h1 class="hero-headline">
+      I build systems that do<br>
+      the <span class="hi">boring work</span><br>
+      so your team doesn't.
+    </h1>
+    <p class="hero-sub">
+      Backend engineer and AI automation specialist. I build scalable APIs and ship workflow systems that cut out the manual work slowing your team down.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://linkedin.com/in/sodiqfarhan" target="_blank" rel="noopener" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        Connect on LinkedIn
+      </a>
+      <a href="https://github.com/codehokage1" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        See My GitHub
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" data-count="3" data-suffix="+ yrs">0</div><div class="stat-label">Building systems</div></div>
+      <div><div class="stat-num" data-count="5" data-suffix="+">0</div><div class="stat-label">Automation projects</div></div>
+      <div><div class="stat-num" data-count="40" data-suffix="hrs">0</div><div class="stat-label">Saved monthly, one client</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="inner">
+    <span class="section-label reveal">What I Work With</span>
+    <h2 class="section-title reveal">Skills and Tools</h2>
+    <p class="section-desc reveal">Two sides of the same coin. I build the backend and automate the workflow.</p>
+    <div class="skills-tabs reveal" role="tablist">
+      <button class="tab-btn active" data-tab="automation" role="tab" aria-selected="true" aria-controls="tab-automation">Automation</button>
+      <button class="tab-btn" data-tab="engineering" role="tab" aria-selected="false" aria-controls="tab-engineering">Engineering</button>
+    </div>
+
+    <div id="tab-automation" class="tab-panel active" role="tabpanel">
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#EA4B22">
+              <img src="https://cdn.simpleicons.org/n8n/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">n8n</div>
+          </div>
+          <div class="skill-desc">Multi-step workflow automation with full code flexibility</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#6D00CC">
+              <img src="https://cdn.simpleicons.org/make/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Make.com</div>
+          </div>
+          <div class="skill-desc">Visual scenario builder for connecting apps and APIs</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#2D7FF9">
+              <img src="https://cdn.simpleicons.org/airtable/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Airtable</div>
+          </div>
+          <div class="skill-desc">Data layer, dashboards, and approval workflows</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#10A37F">
+              <img src="https://cdn.simpleicons.org/openai/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">OpenAI / LLMs</div>
+          </div>
+          <div class="skill-desc">AI-powered processing, extraction, and generation</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#00C2B2">
+              <img src="https://cdn.simpleicons.org/apify/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Apify</div>
+          </div>
+          <div class="skill-desc">Web scraping and structured lead extraction at scale</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#20232A">
+              <img src="https://cdn.simpleicons.org/puppeteer/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Puppeteer</div>
+          </div>
+          <div class="skill-desc">Browser automation, scraping, and end-to-end testing</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#C97F54">
+              <img src="https://cdn.simpleicons.org/anthropic/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Anthropic / Claude</div>
+          </div>
+          <div class="skill-desc">Advanced reasoning and AI agent development</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#7C3AED">
+              <svg viewBox="0 0 22 22" width="22" height="22" fill="none" aria-hidden="true"><path d="M7 5l4 12 4-12" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="19" r="1.5" fill="white"/></svg>
+            </div>
+            <div class="skill-name">Vapi</div>
+          </div>
+          <div class="skill-desc">AI voice automation and conversational agents</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#FF4A00">
+              <img src="https://cdn.simpleicons.org/zapier/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Zapier</div>
+          </div>
+          <div class="skill-desc">App integration and trigger-based automation</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#1a1a2e;border:1px solid rgba(129,140,248,.3)">
+              <svg viewBox="0 0 22 22" width="22" height="22" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#818cf8" opacity=".8"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="#818cf8" opacity=".5"/><path d="M6.5 10v9M10 14H3" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="skill-name">Claude Code</div>
+          </div>
+          <div class="skill-desc">AI-assisted development and agentic workflows</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#4A154B">
+              <img src="https://cdn.simpleicons.org/slack/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Slack</div>
+          </div>
+          <div class="skill-desc">Team automation, bot integrations, and alerts</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#0078D4">
+              <img src="https://cdn.simpleicons.org/microsoft/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Microsoft Apps</div>
+          </div>
+          <div class="skill-desc">Power Automate, Office 365, and Teams integrations</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#fff;border:1px solid rgba(0,0,0,.1)">
+              <img src="https://cdn.simpleicons.org/google/4285F4" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Google Apps</div>
+          </div>
+          <div class="skill-desc">Gmail, Sheets, Docs, Drive, and Calendar integrations</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#4285F4">
+              <svg viewBox="0 0 22 22" width="22" height="22" fill="none" aria-hidden="true"><path d="M5 6h8l2 2v8H5V6z" fill="white" opacity=".85"/><path d="M13 6v2h2" stroke="#4285F4" stroke-width="1.2" fill="none"/><path d="M7 11h6M7 13.5h4" stroke="#4285F4" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="skill-name">Google App Scripts</div>
+          </div>
+          <div class="skill-desc">Lightweight automation across Google Workspace</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#F97316">
+              <svg viewBox="0 0 22 22" width="22" height="22" fill="none" aria-hidden="true"><path d="M11 3s-3 3.5-3 7c0 1.66 1.34 3 3 3s3-1.34 3-3c0-2-1-4.5-1-4.5s2.5 2.5 2.5 5.5c0 3.04-2.24 5.5-5 5.5S5.5 14.04 5.5 11C5.5 7 11 3 11 3z" fill="white" opacity=".9"/></svg>
+            </div>
+            <div class="skill-name">Firecrawl</div>
+          </div>
+          <div class="skill-desc">AI-ready web scraping and content crawling</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="tab-engineering" class="tab-panel" role="tabpanel">
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#E0234E">
+              <img src="https://cdn.simpleicons.org/nestjs/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">NestJS</div>
+          </div>
+          <div class="skill-desc">Enterprise-grade Node.js framework for scalable APIs</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#339933">
+              <img src="https://cdn.simpleicons.org/nodedotjs/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Node.js</div>
+          </div>
+          <div class="skill-desc">Server-side JavaScript for high-throughput services</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#3178C6">
+              <img src="https://cdn.simpleicons.org/typescript/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">TypeScript</div>
+          </div>
+          <div class="skill-desc">Typed JavaScript for safe, scalable systems</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#512BD4">
+              <img src="https://cdn.simpleicons.org/dotnet/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">C# / .NET</div>
+          </div>
+          <div class="skill-desc">Enterprise backend and API development</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#232F3E">
+              <img src="https://cdn.simpleicons.org/amazonaws/FF9900" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">AWS</div>
+          </div>
+          <div class="skill-desc">EC2, S3, ECS, Fargate, SES, CloudWatch and more</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#001E2B">
+              <img src="https://cdn.simpleicons.org/mongodb/47A248" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">MongoDB</div>
+          </div>
+          <div class="skill-desc">Document database for flexible, schema-free data</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#444">
+              <img src="https://cdn.simpleicons.org/express/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">ExpressJS</div>
+          </div>
+          <div class="skill-desc">Fast, minimal Node.js web framework</div>
+          <span class="skill-pill pill-adv">Advanced</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#20232A">
+              <img src="https://cdn.simpleicons.org/react/61DAFB" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">ReactJS</div>
+          </div>
+          <div class="skill-desc">Frontend UI development and component architecture</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#E10098">
+              <img src="https://cdn.simpleicons.org/graphql/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">GraphQL</div>
+          </div>
+          <div class="skill-desc">Flexible API query language and schema design</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#336791">
+              <img src="https://cdn.simpleicons.org/postgresql/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">PostgreSQL</div>
+          </div>
+          <div class="skill-desc">Relational database for structured, relational data</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#fff;border:1px solid rgba(0,0,0,.1)">
+              <img src="https://cdn.simpleicons.org/googlecloud/4285F4" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">GCP</div>
+          </div>
+          <div class="skill-desc">Google Cloud Platform services and infrastructure</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#0078D4">
+              <img src="https://cdn.simpleicons.org/microsoftazure/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Azure</div>
+          </div>
+          <div class="skill-desc">Microsoft cloud platform for enterprise deployments</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#231F20">
+              <img src="https://cdn.simpleicons.org/apachekafka/ffffff" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Kafka</div>
+          </div>
+          <div class="skill-desc">Event streaming and distributed message queuing</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap" style="background:#fff;border:1px solid rgba(0,0,0,.1)">
+              <img src="https://cdn.simpleicons.org/google/4285F4" width="22" height="22" alt="" loading="lazy">
+            </div>
+            <div class="skill-name">Google ADK</div>
+          </div>
+          <div class="skill-desc">Agent Development Kit for building AI systems</div>
+          <span class="skill-pill pill-pro">Proficient</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <span class="section-label reveal">What I've Built</span>
+    <h2 class="section-title reveal">Featured Projects</h2>
+    <p class="section-desc reveal">Real problems, real systems. Each of these replaced a manual process that was wasting someone's time. Click any card to see the full case study.</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal" data-modal="modal-1" role="button" tabindex="0" aria-label="View Invoice Inbox Automation case study">
+        <div class="proj-num" aria-hidden="true">01</div>
+        <h3 class="proj-title">Invoice Inbox Automation</h3>
+        <p class="proj-desc">A real estate agency was drowning in vendor invoices every week. Built an automation that monitors Gmail, extracts data from PDFs using AI, and logs everything into Google Sheets automatically.</p>
+        <div class="proj-tags"><span class="tag">Make.com</span><span class="tag">Gmail</span><span class="tag">PDF.co</span><span class="tag">OpenAI</span><span class="tag">Google Sheets</span></div>
+        <div class="proj-footer"><div class="proj-view-btn">View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7.5 3l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="modal-2" role="button" tabindex="0" aria-label="View Reporting and Dashboard Automation case study">
+        <div class="proj-num" aria-hidden="true">02</div>
+        <h3 class="proj-title">Reporting and Dashboard Automation</h3>
+        <p class="proj-desc">An ops team was manually pulling data from three systems and calculating KPIs by hand at year-end. Built a one-click Make.com workflow that does it all and populates a live Airtable dashboard.</p>
+        <div class="proj-tags"><span class="tag">Make.com</span><span class="tag">Airtable</span><span class="tag">Google Sheets</span></div>
+        <div class="proj-footer"><div class="proj-view-btn">View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7.5 3l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="modal-3" role="button" tabindex="0" aria-label="View Proposal Generation case study">
+        <div class="proj-num" aria-hidden="true">03</div>
+        <h3 class="proj-title">Proposal Generation and Delivery Automation</h3>
+        <p class="proj-desc">Sales teams were copy-pasting old proposals after every discovery call. Built an n8n workflow that takes form inputs, generates a polished proposal with AI, routes it through approval, and sends it to the client.</p>
+        <div class="proj-tags"><span class="tag">n8n</span><span class="tag">Airtable</span><span class="tag">OpenAI</span><span class="tag">Google Docs</span><span class="tag">Google Forms</span></div>
+        <div class="proj-footer"><div class="proj-view-btn">View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7.5 3l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+
+      <div class="project-card reveal" data-modal="modal-4" role="button" tabindex="0" aria-label="View Content Generation case study">
+        <div class="proj-num" aria-hidden="true">04</div>
+        <h3 class="proj-title">Content Generation and Publishing Automation</h3>
+        <p class="proj-desc">A marketing agency was manually writing and adapting content across LinkedIn, X, and email. Built an n8n pipeline with a custom frontend where a manager picks a draft and the system handles formatting and publishing.</p>
+        <div class="proj-tags"><span class="tag">n8n</span><span class="tag">OpenAI</span><span class="tag">LinkedIn</span><span class="tag">X (Twitter)</span><span class="tag">Email</span></div>
+        <div class="proj-footer"><div class="proj-view-btn">View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7.5 3l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+
+      <div class="project-card span-2 reveal" data-modal="modal-5" role="button" tabindex="0" aria-label="View Lead Generation case study">
+        <div class="proj-num" aria-hidden="true">05</div>
+        <h3 class="proj-title">Lead Generation and Outreach Automation</h3>
+        <p class="proj-desc">Outbound for an AI agency was fully manual: find leads, research companies, validate emails, write cold messages one by one. Built an n8n system that handles all of it and delivers personalised, ready-to-send outreach sequences directly into Airtable.</p>
+        <div class="proj-tags"><span class="tag">n8n</span><span class="tag">Airtable</span><span class="tag">Apify</span><span class="tag">Bouncer</span><span class="tag">OpenAI</span></div>
+        <div class="proj-footer"><div class="proj-view-btn">View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7.5 3l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <span class="section-label reveal">Background</span>
+    <h2 class="section-title reveal">About Me</h2>
+    <p class="section-desc reveal">A bit of context on who I am and how I think about this work.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="reveal">I'm Farihan, a backend engineer and AI automation specialist based in Lagos. I hold a First Class degree in Computer Engineering from the University of Ilorin, graduating as one of the top two in my class. Over the past 3 years I've built APIs and backend systems for fintech and enterprise clients, including PwC Nigeria and US-based startups Bundul and Vzy.</p>
+        <p class="reveal">Alongside that, I design and build automation systems. Not because I switched tracks, but because I found the most impactful thing a technical person can do for a business is look at what's running on human hours and make it run on logic instead. I'm equally at home writing a NestJS microservice as I am wiring together an n8n workflow.</p>
+        <p class="reveal">I approach every project the same way. Understand the process first, then design the system. I care about the output being reliable, not just clever. If it breaks at 3am or produces wrong data, it doesn't count.</p>
+      </div>
+      <div class="about-right reveal">
+        <img src="assets/Me.jpeg" alt="Farihan Sodiq" class="about-photo" loading="lazy">
+        <div class="sidebar-card">
+          <div class="sidebar-row"><span class="sidebar-label">Currently at</span><span class="sidebar-value">PwC Nigeria</span></div>
+          <div class="sidebar-row"><span class="sidebar-label">Location</span><span class="sidebar-value">Lagos, Nigeria</span></div>
+          <div class="sidebar-row"><span class="sidebar-label">Education</span><span class="sidebar-value">B.Eng. Computer Engineering, First Class</span></div>
+          <div class="sidebar-row"><span class="sidebar-label">Experience</span><span class="sidebar-value">3+ years</span></div>
+          <div class="sidebar-row"><span class="sidebar-label">Recognition</span><span class="sidebar-value">Best Speaker in Africa, PAUDC 2021</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <span class="section-label reveal">Get in Touch</span>
+    <h2 class="contact-headline reveal">Got a workflow that's<br>wasting your team's time?</h2>
+    <p class="contact-sub reveal">Let's talk about what it would take to automate it.</p>
+    <div class="contact-btns reveal">
+      <a href="mailto:farhansodiq360@gmail.com" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M1 4.5l6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Send me an email
+      </a>
+      <a href="https://linkedin.com/in/sodiqfarhan" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        Connect on LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">Built by Farihan Sodiq &copy; 2025</div>
+  <div class="footer-links">
+    <a href="https://github.com/codehokage1" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/sodiqfarhan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:farhansodiq360@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+  <div class="modal-box" id="modalBox" tabindex="-1">
+    <button class="modal-close" id="modalClose" aria-label="Close dialog">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+    </button>
+
+    <div id="modal-1" class="modal-content" hidden>
+      <img class="modal-img" src="project-screenshots/project1-invoice.png" alt="Invoice Inbox Automation — Make.com scenario">
+      <div class="modal-body">
+        <div class="modal-main">
+          <div class="modal-num">Project 01</div>
+          <h2 class="modal-title" id="modalHeading">Invoice Inbox Automation</h2>
+          <div class="modal-section-label">The Problem</div>
+          <p class="modal-text">A real estate agency's admin team was manually processing dozens of vendor invoices weekly. They'd open each email, extract data from attached PDFs by hand, and log everything into a Google Sheet. Repetitive, error-prone, and eating hours every week.</p>
+          <div class="modal-section-label">The Solution</div>
+          <p class="modal-text">Built a Make.com automation that monitors Gmail for invoice-related emails, routes PDF attachments through PDF.co for text extraction, and sends the content to OpenAI with a structured prompt. The AI extracts vendor name, invoice number, dates, and amounts — then logs each invoice as a new Google Sheets row automatically. Zero manual entry.</p>
+        </div>
+        <div class="modal-sidebar">
+          <div class="modal-tools-label">Tools Used</div>
+          <div class="modal-tags"><span class="tag">Make.com</span><span class="tag">Gmail</span><span class="tag">PDF.co</span><span class="tag">OpenAI</span><span class="tag">Google Sheets</span></div>
+          <div class="modal-tools-label">Links</div>
+          <div class="modal-links">
+            <a href="https://us2.make.com/public/shared-scenario/1rnnUht4VGe/farihan-invoice-inbox-automation" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8M8 1h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Live Scenario</a>
+            <a href="https://drive.google.com/file/d/1LN81Z5Ol4WqXNj2-dZO_c-TWSDl4Xn4O/view?usp=sharing" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><polygon points="2,1.5 11,6.5 2,11.5" fill="currentColor"/></svg>Demo Video</a>
+            <a href="https://docs.google.com/document/d/1AFylAfElejyFkLCCWiK6ItWfGPKw5BPz/edit?usp=sharing" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1.5" y="0.5" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>One Pager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-2" class="modal-content" hidden>
+      <img class="modal-img" src="project-screenshots/project2-scenario.png" alt="Reporting and Dashboard Automation — Make.com scenario">
+      <div class="modal-body">
+        <div class="modal-main">
+          <div class="modal-num">Project 02</div>
+          <h2 class="modal-title">Reporting and Dashboard Automation</h2>
+          <div class="modal-section-label">The Problem</div>
+          <p class="modal-text">At year-end, the operations team had to manually pull data from three separate systems: Sales (Google Sheets), Project Delivery (Airtable), and People Ops (Airtable). They'd calculate KPIs for each department by hand and paste everything into a central dashboard. The process took days and introduced calculation errors every time.</p>
+          <div class="modal-section-label">The Solution</div>
+          <p class="modal-text">Built a Make.com workflow triggered by a single button click in Airtable. It pulls data from all three source systems, runs the agreed KPI calculations per department, and writes the results back into a formatted Airtable dashboard ready to present. One click, full report, no manual work.</p>
+        </div>
+        <div class="modal-sidebar">
+          <div class="modal-tools-label">Tools Used</div>
+          <div class="modal-tags"><span class="tag">Make.com</span><span class="tag">Airtable</span><span class="tag">Google Sheets</span></div>
+          <div class="modal-tools-label">Links</div>
+          <div class="modal-links">
+            <a href="https://eu1.make.com/public/shared-scenario/hTLG4k673MJ/farihan-reporting-dashboard-automati" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8M8 1h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Live Scenario</a>
+            <a href="https://drive.google.com/file/d/1GDYMBOV66kgA8UsyyO3BOg-Zsmy4qx4L/view?usp=drive_link" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><polygon points="2,1.5 11,6.5 2,11.5" fill="currentColor"/></svg>Demo Video</a>
+            <a href="https://drive.google.com/file/d/1eMLJFKlBmeQY0q8jG2WUsChro1_q5CDA/view?usp=drive_link" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1.5" y="0.5" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>One Pager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-3" class="modal-content" hidden>
+      <img class="modal-img" src="project-screenshots/project3-loom.png" alt="Proposal Automation System — demo video thumbnail">
+      <div class="modal-body">
+        <div class="modal-main">
+          <div class="modal-num">Project 03</div>
+          <h2 class="modal-title">Proposal Generation and Delivery Automation</h2>
+          <div class="modal-section-label">The Problem</div>
+          <p class="modal-text">After every discovery call, salespeople were rewriting proposals from scratch by copying from old Google Docs and patching in new details. Output varied in tone, structure, and quality depending on who wrote it — and it was slow every single time.</p>
+          <div class="modal-section-label">The Solution</div>
+          <p class="modal-text">Built an n8n workflow triggered by a Google Form submission after a sales call. The form inputs get expanded by OpenAI into a fully structured proposal, which fills a Google Docs template automatically. The document gets stored in Airtable for internal review and is only emailed to the client after an approver signs off. From form submission to client inbox in minutes.</p>
+        </div>
+        <div class="modal-sidebar">
+          <div class="modal-tools-label">Tools Used</div>
+          <div class="modal-tags"><span class="tag">n8n</span><span class="tag">Airtable</span><span class="tag">OpenAI</span><span class="tag">Google Docs</span><span class="tag">Google Forms</span></div>
+          <div class="modal-tools-label">Links</div>
+          <div class="modal-links">
+            <a href="https://cohort2pod1.app.n8n.cloud/workflow/sFoQNHwyHWnCV42M" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8M8 1h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Workflow</a>
+            <a href="https://www.loom.com/share/8731aeb762174ceeb5faded5c7e8d5ec" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><polygon points="2,1.5 11,6.5 2,11.5" fill="currentColor"/></svg>Demo Video</a>
+            <a href="https://docs.google.com/document/d/1lYlbAqMakcMQgYhSbXIhIy8Yh6YbpChjJ668Hllmd3Y/edit?usp=sharing" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1.5" y="0.5" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>One Pager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-4" class="modal-content" hidden>
+      <img class="modal-img" src="project-screenshots/project4-loom.png" alt="Content Generation and Publishing Automation — demo video thumbnail">
+      <div class="modal-body">
+        <div class="modal-main">
+          <div class="modal-num">Project 04</div>
+          <h2 class="modal-title">Content Generation and Publishing Automation</h2>
+          <div class="modal-section-label">The Problem</div>
+          <p class="modal-text">A marketing agency's content team was manually brainstorming topics, writing full articles, adapting them for different platforms, and publishing across LinkedIn, X, and email newsletters. No standardisation, no repeatability, no scale.</p>
+          <div class="modal-section-label">The Solution</div>
+          <p class="modal-text">Built an n8n pipeline backed by a custom web frontend. A content manager submits an idea or a URL. The system generates three SEO-optimised article drafts from different angles. The manager picks one. It is automatically adapted into LinkedIn, X, and email newsletter formats using predefined style rules — then either published immediately or queued for scheduling. Human decisions at every key step, machine output everywhere else.</p>
+        </div>
+        <div class="modal-sidebar">
+          <div class="modal-tools-label">Tools Used</div>
+          <div class="modal-tags"><span class="tag">n8n</span><span class="tag">OpenAI</span><span class="tag">LinkedIn</span><span class="tag">X (Twitter)</span><span class="tag">Email</span></div>
+          <div class="modal-tools-label">Links</div>
+          <div class="modal-links">
+            <a href="https://cohort2pod1.app.n8n.cloud/workflow/pn98rAClGYc0gP8p" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8M8 1h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Workflow</a>
+            <a href="https://www.loom.com/share/3a53009bc6e84c6e849e5aa0b32eb08b" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><polygon points="2,1.5 11,6.5 2,11.5" fill="currentColor"/></svg>Demo Video</a>
+            <a href="https://docs.google.com/document/d/1xNpyMnRZeUIyA5kZwS_R2qXWJYEt7PrOYq8dOqVIq7M/edit?usp=sharing" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1.5" y="0.5" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>One Pager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-5" class="modal-content" hidden>
+      <div class="modal-placeholder" style="background:linear-gradient(135deg,#1a1a3e 0%,#0d0d28 50%,#1a0828 100%)" aria-label="Lead Generation and Outreach Automation">LEAD GEN</div>
+      <div class="modal-body">
+        <div class="modal-main">
+          <div class="modal-num">Project 05</div>
+          <h2 class="modal-title">Lead Generation and Outreach Automation</h2>
+          <div class="modal-section-label">The Problem</div>
+          <p class="modal-text">An AI automation agency's entire outbound process was manual. Someone would define a target persona, search for leads, research each company, try to find a valid email, then write a cold message from scratch. Doing this for 30 leads took a full working day. It didn't scale.</p>
+          <div class="modal-section-label">The Solution</div>
+          <p class="modal-text">Built an n8n system where the team defines a target persona in Airtable (job title, location, company size, keyword). Apify finds matching leads and scrapes company About pages for context. Bouncer validates email deliverability. OpenAI then generates a personalised 3-step cold email sequence and a LinkedIn message for each lead, grounded in their specific company context. Everything lands in Airtable, reviewed and ready to send.</p>
+        </div>
+        <div class="modal-sidebar">
+          <div class="modal-tools-label">Tools Used</div>
+          <div class="modal-tags"><span class="tag">n8n</span><span class="tag">Airtable</span><span class="tag">Apify</span><span class="tag">Bouncer</span><span class="tag">OpenAI</span></div>
+          <div class="modal-tools-label">Links</div>
+          <div class="modal-links">
+            <a href="https://cohort2pod1.app.n8n.cloud/workflow/sFoQNHwyHWnCV42M" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M5 2H2a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V8M8 1h4m0 0v4m0-4L5.5 7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Workflow</a>
+            <a href="https://drive.google.com/file/d/1S6Bcu31aWE76Rd4fAI2ZrvB8cBfqgd1L/view?usp=drive_link" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><polygon points="2,1.5 11,6.5 2,11.5" fill="currentColor"/></svg>Demo Video</a>
+            <a href="https://drive.google.com/file/d/1axT1Op3mpjaAKc4WPF3lpdK-Eran7rbr/view?usp=drive_link" target="_blank" rel="noopener" class="modal-link"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1.5" y="0.5" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M4 4h5M4 6.5h5M4 9h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>One Pager</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// THEME
+(function(){
+  const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+});
+
+// NAV
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 24), {passive:true});
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }));
+
+// SCROLL PROGRESS BAR
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / max * 100) + '%';
+}, {passive:true});
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    const panel = document.getElementById('tab-' + btn.dataset.tab);
+    panel.classList.add('active');
+    panel.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+  });
+});
+
+// MODAL
+const overlay = document.getElementById('modalOverlay');
+const modalBox = document.getElementById('modalBox');
+let lastFocused = null;
+
+function openModal(id) {
+  document.querySelectorAll('.modal-content').forEach(el => { el.hidden = true; });
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.hidden = false;
+  lastFocused = document.activeElement;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  modalBox.scrollTop = 0;
+  setTimeout(() => modalBox.focus(), 50);
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+});
+
+document.querySelectorAll('[data-modal]').forEach(card => {
+  card.addEventListener('click', () => openModal(card.getAttribute('data-modal')));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card.getAttribute('data-modal')); }
+  });
+});
+
+// SCROLL REVEAL
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = (i * 0.06) + 's';
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// STAT COUNTER ANIMATION
+const statEls = document.querySelectorAll('.stat-num[data-count]');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(tick);
+    statObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+statEls.forEach(el => statObserver.observe(el));
+
+// HERO CANVAS
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let dots = [], w, h;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+    dots = [];
+    const n = Math.min(Math.floor(w * h / 18000), 55);
+    for (let i = 0; i < n; i++) {
+      dots.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
+        r: Math.random() * 1.5 + .4,
+        alpha: Math.random() * .5 + .3
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const maxDist = 125;
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > w) d.vx *= -1;
+      if (d.y < 0 || d.y > h) d.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(99,102,241,${d.alpha})`;
+      ctx.fill();
+    });
+    for (let i = 0; i < dots.length - 1; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = `rgba(99,102,241,${.12 * (1 - dist / maxDist)})`;
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize(); draw();
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(resize, 150); });
+})();
+</script>
+</body>
+</html>
